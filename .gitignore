@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Python (Entorno virtual y librerías)
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Archivos de audio generados
+output.wav
+audios/
+
+# Modelos descargados (pesan gigas, mejor no subirlos)
+models/
+tts_models/
