@@ -53,14 +53,28 @@ Images-Audio-Ollama/
 │   ├── api/
 │   │   ├── audio/generate/       # Endpoint de generación de audio
 │   │   │   └── route.ts
+│   │   ├── elevenlabs/          # Endpoints de ElevenLabs
+│   │   │   ├── music/           # Generación de música
+│   │   │   ├── sound-effects/   # Efectos de sonido
+│   │   │   ├── text-audio/      # Texto a audio
+│   │   │   └── text-dialogue/   # Diálogos de voz
 │   │   ├── image/                 # Endpoint de generación de imágenes
+│   │   │   └── route.ts
+│   │   ├── n8n/                  # Endpoint de integración n8n
 │   │   │   └── route.ts
 │   │   └── text/                  # Endpoint de texto/código
 │   │       └── route.ts
+│   ├── n8n/                      # Página de integración n8n
+│   │   └── page.tsx
 │   ├── globals.css               # Estilos globales
 │   ├── layout.tsx                # Layout principal
 │   └── page.tsx                  # Página principal (UI)
 ├── public/                       # Archivos estáticos
+│   └── elevenlabs/               # Almacenamiento de outputs ElevenLabs
+│       ├── dialogues/
+│       ├── music/
+│       ├── sounds/
+│       └── text-audio/
 ├── xtts_server.py                # Servidor FastAPI para TTS
 ├── next.config.ts                # Configuración de Next.js
 ├── package.json                  # Dependencias Node.js
@@ -186,6 +200,26 @@ Genera texto o código usando Ollama.
 }
 ```
 
+### `POST /api/elevenlabs/music`
+
+Genera música usando ElevenLabs.
+
+### `POST /api/elevenlabs/sound-effects`
+
+Genera efectos de sonido usando ElevenLabs.
+
+### `POST /api/elevenlabs/text-audio`
+
+Convierte texto a audio con voces de ElevenLabs.
+
+### `POST /api/elevenlabs/text-dialogue`
+
+Genera diálogos con voces específicas de ElevenLabs.
+
+### `POST /api/n8n`
+
+Endpoint para integración con n8n (automatización).
+
 ## 🔧 Configuración de Puertos
 
 | Servicio | Puerto | URL |
@@ -213,6 +247,21 @@ Genera texto o código usando Ollama.
 3. XTTS genera audio usando el modelo **xtts_v2**
 4. Voz por defecto: **Alma María** (español)
 5. Audio se convierte a Base64 y se retorna
+
+### Integración con ElevenLabs
+
+El proyecto ahora incluye integración completa con la API de ElevenLabs:
+
+1. **Música** (`/api/elevenlabs/music`): Generación de música mediante IA
+2. **Efectos de sonido** (`/api/elevenlabs/sound-effects`): Creación de SFX
+3. **Texto a audio** (`/api/elevenlabs/text-audio`): Síntesis de voz avanzada
+4. **Diálogos** (`/api/elevenlabs/text-dialogue`): Generación de diálogos con voces múltiples
+
+### Integración con n8n
+
+1. Endpoint `/api/n8n` para automatización de flujos de trabajo
+2. Página UI en `/n8n` para gestión de integraciones
+3. Soporte para webhooks y automatización de procesos
 
 ### Generación de Texto
 
@@ -275,4 +324,4 @@ Las contribuciones son bienvenidas. Por favor, abrir un issue o pull request par
 
 ---
 
-*Documentación generada automáticamente - Abril 2026*
+*Documentación generada automáticamente - 30 de Abril de 2026*
